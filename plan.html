@@ -1,0 +1,338 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学业规划详情 - 李欣洋</title>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e0e0e0;
+            --accent: #e8f0fe;
+            --gold: #f2994a;
+            --green: #27ae60;
+            --purple: #9b59b6;
+            --shadow: 0 2px 12px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #e8ecf1 0%, #f0f2f5 30%, #e8f0fe 100%);
+            color: var(--text);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+        }
+        .nav-inner {
+            max-width: 1100px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 24px; height: 56px;
+        }
+        .nav-brand { font-size: 18px; font-weight: 700; color: var(--primary); letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 4px; list-style: none; }
+        .nav-links a {
+            display: block; padding: 8px 16px; font-size: 14px;
+            color: var(--text-light); text-decoration: none;
+            border-radius: 20px; transition: var(--transition); white-space: nowrap;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); background: var(--accent); }
+        .nav-toggle { display: none; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text); }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 80px 20px 60px; }
+
+        /* Hero */
+        .hero { text-align: center; padding: 40px 20px 30px; }
+        .hero h1 { font-size: 32px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+        .hero .subtitle { font-size: 16px; color: var(--primary); font-weight: 500; }
+
+        /* Section */
+        .section { margin-bottom: 32px; }
+        .section-title {
+            font-size: 22px; font-weight: 700; color: var(--text);
+            margin-bottom: 20px; padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary); display: inline-block;
+        }
+        .card {
+            background: var(--card-bg); border-radius: var(--radius);
+            box-shadow: var(--shadow); padding: 28px 32px;
+            transition: var(--transition);
+        }
+        .card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.12); transform: translateY(-2px); }
+
+        /* Plan Cards */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 24px; }
+        .plan-card {
+            background: linear-gradient(135deg, #ffffff, #f8faff);
+            border-left: 5px solid var(--primary);
+            padding: 28px 24px; border-radius: 0 var(--radius) var(--radius) 0;
+            box-shadow: var(--shadow); transition: var(--transition);
+        }
+        .plan-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.12); transform: translateY(-3px); }
+        .plan-card.card-gold { border-left-color: var(--gold); }
+        .plan-card.card-green { border-left-color: var(--green); }
+        .plan-card.card-purple { border-left-color: var(--purple); }
+
+        .plan-badge {
+            display: inline-block; padding: 4px 16px; border-radius: 16px;
+            font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 12px;
+        }
+        .badge-primary { background: var(--primary); }
+        .badge-gold { background: var(--gold); }
+        .badge-green { background: var(--green); }
+        .badge-purple { background: var(--purple); }
+
+        .plan-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+        .plan-card .plan-period { font-size: 13px; color: var(--text-light); margin-bottom: 14px; }
+        .plan-card ul { list-style: none; padding: 0; }
+        .plan-card ul li {
+            padding: 8px 0; padding-left: 24px; position: relative;
+            font-size: 14px; color: var(--text-light);
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .plan-card ul li:last-child { border-bottom: none; }
+        .plan-card ul li::before {
+            content: '▸'; position: absolute; left: 4px; top: 8px;
+            font-size: 12px; color: var(--primary);
+        }
+        .plan-card.card-gold ul li::before { color: var(--gold); }
+        .plan-card.card-green ul li::before { color: var(--green); }
+        .plan-card.card-purple ul li::before { color: var(--purple); }
+
+        /* Quote */
+        .quote-block {
+            text-align: center; padding: 40px 24px;
+            background: linear-gradient(135deg, #1a73e8, #4a90d9);
+            color: #fff; border-radius: var(--radius); margin-bottom: 32px;
+        }
+        .quote-block .quote-text { font-size: 22px; font-weight: 500; font-style: italic; margin-bottom: 8px; }
+        .quote-block .quote-author { font-size: 14px; opacity: 0.85; }
+
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--primary); font-size: 14px; text-decoration: none;
+            margin-bottom: 20px; padding: 6px 14px;
+            border-radius: 20px; transition: var(--transition);
+        }
+        .back-link:hover { background: var(--accent); }
+
+        .footer { text-align: center; padding: 40px 20px; color: var(--text-light); font-size: 13px; }
+
+        .fade-in { opacity: 0; transform: translateY(20px); animation: fadeInUp 0.6s ease forwards; }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        .delay-1 { animation-delay: 0.1s; } .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; } .delay-4 { animation-delay: 0.4s; }
+
+        @media print {
+            body { background: #fff; } .nav-bar { display: none; }
+            .card, .plan-card { box-shadow: none; border: 1px solid #ddd; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 26px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .nav-links {
+                display: none; position: absolute; top: 56px; left: 0; right: 0;
+                background: #fff; flex-direction: column; padding: 12px;
+                border-bottom: 2px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav-bar">
+    <div class="nav-inner">
+        <div class="nav-brand">李欣洋 · 学业规划</div>
+        <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+        <ul class="nav-links">
+            <li><a href="index.html">🏠 返回首页</a></li>
+            <li><a href="index.html#about">关于我</a></li>
+            <li><a href="index.html#education">教育背景</a></li>
+            <li><a href="index.html#skills">技能特长</a></li>
+            <li><a href="#plan">详细规划</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+
+    <a href="index.html" class="back-link fade-in">← 返回个人简历首页</a>
+
+    <section class="hero fade-in delay-1">
+        <h1>📅 大学四年学业规划</h1>
+        <p class="subtitle">数据科学与大数据技术专业 · 2023 — 2027</p>
+    </section>
+
+    <!-- Overview -->
+    <section class="section fade-in delay-2">
+        <h2 class="section-title">🎯 总体规划目标</h2>
+        <div class="card">
+            <p style="font-size:15px;color:var(--text-light);margin-bottom:16px;">
+                大学四年是人生中最重要的成长阶段之一。作为数据科学与大数据技术专业的学生，
+                我制定了清晰的四年规划，从打基础到深钻研，从课堂学习到社会实践，逐步实现自己的职业目标。
+            </p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;text-align:center;">
+                <div style="padding:16px;background:var(--accent);border-radius:8px;">
+                    <div style="font-size:28px;">📖</div>
+                    <strong>大一</strong>
+                    <p style="font-size:12px;color:var(--text-light);">夯实基础</p>
+                </div>
+                <div style="padding:16px;background:#fff3e0;border-radius:8px;">
+                    <div style="font-size:28px;">📚</div>
+                    <strong>大二</strong>
+                    <p style="font-size:12px;color:var(--text-light);">专业深耕</p>
+                </div>
+                <div style="padding:16px;background:#e8f5e9;border-radius:8px;">
+                    <div style="font-size:28px;">🔬</div>
+                    <strong>大三</strong>
+                    <p style="font-size:12px;color:var(--text-light);">能力拓展</p>
+                </div>
+                <div style="padding:16px;background:#f3e5f5;border-radius:8px;">
+                    <div style="font-size:28px;">💼</div>
+                    <strong>大四</strong>
+                    <p style="font-size:12px;color:var(--text-light);">职场冲刺</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Plans -->
+    <section class="section fade-in delay-3" id="plan">
+        <h2 class="section-title">📋 详细规划</h2>
+
+        <div class="grid-2">
+            <!-- 大一 -->
+            <div class="plan-card">
+                <span class="plan-badge badge-primary">大一</span>
+                <h3>夯实学业基础</h3>
+                <p class="plan-period">2023.09 — 2024.07</p>
+                <p style="font-size:14px;color:var(--text-light);margin-bottom:14px;">
+                    大学的第一年，核心任务是适应大学生活，打下扎实的专业基础。
+                </p>
+                <ul>
+                    <li>认真学习数据科学与大数据技术导论、C语言程序设计等基础课程</li>
+                    <li>通过大学英语四级考试（CET-4）</li>
+                    <li>积极参与学校组织的志愿活动和学科竞赛</li>
+                    <li>加入学生会，锻炼组织能力和人际交往能力</li>
+                    <li>探索数据科学领域，确定职业兴趣方向</li>
+                </ul>
+            </div>
+
+            <!-- 大二 -->
+            <div class="plan-card card-gold">
+                <span class="plan-badge badge-gold">大二</span>
+                <h3>专业核心深化</h3>
+                <p class="plan-period">2024.09 — 2025.07</p>
+                <p style="font-size:14px;color:var(--text-light);margin-bottom:14px;">
+                    专注专业课学习，争取优异成绩，为后续深造和就业打好基础。
+                </p>
+                <ul>
+                    <li>努力学好数据库原理与应用、数据结构等核心专业课</li>
+                    <li>争取获得奖学金和专业相关证书</li>
+                    <li>准备大学英语六级考试（CET-6）</li>
+                    <li>参与更多学科竞赛，积累实战经验</li>
+                    <li>开始接触大数据相关工具和框架</li>
+                </ul>
+            </div>
+
+            <!-- 大三 -->
+            <div class="plan-card card-green">
+                <span class="plan-badge badge-green">大三</span>
+                <h3>能力全面拓展</h3>
+                <p class="plan-period">2025.09 — 2026.07</p>
+                <p style="font-size:14px;color:var(--text-light);margin-bottom:14px;">
+                    在专业课基础上，拓展知识面，参与更多实践活动。
+                </p>
+                <ul>
+                    <li>积极参加校内外培训，提升专业技能</li>
+                    <li>通过大学英语六级考试（CET-6）</li>
+                    <li>加深专业课知识储备，拓展大数据技术视野</li>
+                    <li>考取行业相关资格证书</li>
+                    <li>开始准备求职或考研相关事宜</li>
+                </ul>
+            </div>
+
+            <!-- 大四 -->
+            <div class="plan-card card-purple">
+                <span class="plan-badge badge-purple">大四</span>
+                <h3>职场冲刺准备</h3>
+                <p class="plan-period">2026.09 — 2027.07</p>
+                <p style="font-size:14px;color:var(--text-light);margin-bottom:14px;">
+                    最后一年，全力以赴为走入职场做充分准备。
+                </p>
+                <ul>
+                    <li>积极参加校外实习，积累实际工作经验</li>
+                    <li>考取各类专业证书，增强简历竞争力</li>
+                    <li>完善个人作品集和项目经历</li>
+                    <li>参加校园招聘，寻找合适的数据工程师岗位</li>
+                    <li>完成毕业论文，顺利毕业</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ultimate Goal -->
+    <section class="section fade-in delay-4">
+        <h2 class="section-title">🌟 终极目标</h2>
+        <div class="card" style="text-align:center;">
+            <p style="font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px;">
+                🎯 找到一个稳定的数据工程师工作
+            </p>
+            <p style="font-size:14px;color:var(--text-light);">
+                同时学习各项技能，让自己的生活丰富多彩。
+                积极掌握各项技能，考各种证书，积极拿奖学金，有条件参加各种竞赛。
+            </p>
+        </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="quote-block fade-in delay-4">
+        <p class="quote-text">"有志者，事竟成，只要你不忘初心，继续努力，才有可能一展大鹏之翅。"</p>
+        <p class="quote-author">—— 加油吧，少年！</p>
+    </section>
+
+</div>
+
+<footer class="footer">
+    <p>&copy; 2026 李欣洋 · 学业规划 | 昆明学院 · 数据科学与大数据技术</p>
+    <p style="margin-top:6px;"><a href="index.html" style="color:var(--primary);text-decoration:none;">← 返回个人简历首页</a></p>
+</footer>
+
+<script>
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href.includes('.html') && !href.includes('index.html')) return;
+        if (href.startsWith('#')) {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+</script>
+
+</body>
+</html>
